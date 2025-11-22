@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('background.jpg'); /* Placeholder for background image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden; /* Hide scrollbars */
+    font-family: 'Arial', sans-serif;
+    background-color: #2c3e50; /* Dark background if image is not present */
+}
+
+.clock-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px; /* Diameter of the clock */
+    height: 300px;
+    position: relative;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly transparent background for the clock face */
+}
+
+.clock-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-dot {
+    width: 15px;
+    height: 15px;
+    background-color: #ecf0f1; /* Light color for the center dot */
+    border-radius: 50%;
+    z-index: 10;
+    position: absolute;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%; /* Anchor point for rotation */
+    left: 50%;
+    transform-origin: bottom center; /* Rotate from the bottom center */
+    background-color: #ecf0f1; /* Default hand color */
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.hour-hand {
+    width: 8px;
+    height: 80px; /* Shorter for hours */
+    background-color: #e74c3c; /* Reddish for hour hand */
+    z-index: 5;
+}
+
+.minute-hand {
+    width: 6px;
+    height: 110px; /* Medium length for minutes */
+    background-color: #3498db; /* Blueish for minute hand */
+    z-index: 6;
+}
+
+.second-hand {
+    width: 3px;
+    height: 130px; /* Longest for seconds */
+    background-color: #f1c40f; /* Yellowish for second hand */
+    z-index: 7;
+}
+
+/* Optional: Add hour markers */
+.clock-face::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #bdc3c7;
+    border-radius: 50%;
+    top: 15px; /* Position for 12 */
+    left: 50%;
+    transform: translateX(-50%);
+}
+.clock-face::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #bdc3c7;
+    border-radius: 50%;
+    bottom: 15px; /* Position for 6 */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Add hour numbers */
+.clock-face .number {
+    position: absolute;
+    width: 30px; /* Width of the number container */
+    height: 30px; /* Height of the number container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ecf0f1; /* Light color for numbers */
+    transform-origin: center center; /* Rotate around the center of the number */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    margin-top: -15px; /* Adjust for half the height to center */
+    margin-left: -15px; /* Adjust for half the width to center */
+}
+
+/* Positioning for each number */
+.clock-face .number.num-1 { transform: rotate(30deg) translate(110px) rotate(-30deg); }
+.clock-face .number.num-2 { transform: rotate(60deg) translate(110px) rotate(-60deg); }
+.clock-face .number.num-3 { transform: rotate(90deg) translate(110px) rotate(-90deg); }
+.clock-face .number.num-4 { transform: rotate(120deg) translate(110px) rotate(-120deg); }
+.clock-face .number.num-5 { transform: rotate(150deg) translate(110px) rotate(-150deg); }
+.clock-face .number.num-6 { transform: rotate(180deg) translate(110px) rotate(-180deg); }
+.clock-face .number.num-7 { transform: rotate(210deg) translate(110px) rotate(-210deg); }
+.clock-face .number.num-8 { transform: rotate(240deg) translate(110px) rotate(-240deg); }
+.clock-face .number.num-9 { transform: rotate(270deg) translate(110px) rotate(-270deg); }
+.clock-face .number.num-10 { transform: rotate(300deg) translate(110px) rotate(-300deg); }
+.clock-face .number.num-11 { transform: rotate(330deg) translate(110px) rotate(-330deg); }
+.clock-face .number.num-12 { transform: rotate(0deg) translate(110px) rotate(0deg); } /* 12 is at the top */
+
+/* Add more markers if needed for 3 and 9 */
